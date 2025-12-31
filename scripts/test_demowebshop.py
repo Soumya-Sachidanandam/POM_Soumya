@@ -10,7 +10,6 @@ from POM.login_page import LoginPage
 from POM.desktop_page import DesktopPage
 from POM.simplecomp_page import SimpleComputerPage
 from POM.cart_page import CartPage
-
 from generic_utilities.excel_utility import read_excel
 
 path = r'C:\Users\Naveen\PycharmProjects\POM-framework\external_files\testdata.xlsx'
@@ -50,7 +49,7 @@ def test_checkout(setup):
     simp.add_to_cart()
     simp.close_noti()
     simp.click_shopping_cart()
-    cart.select_country()
+    cart.select_country("India")
     cart.click_terms_service()
     cart.click_checkout()
 

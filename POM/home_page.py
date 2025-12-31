@@ -2,6 +2,9 @@ import time
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from object_repository.homepage_loc import HomePageLocators
+
+home_loc=HomePageLocators()
 
 class HomePage:
 
@@ -9,23 +12,25 @@ class HomePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, 30)
         self.ac = ActionChains(driver)
+
     def click_login_link(self):
-        self.driver.find_element("xpath","//a[text()='Log in']").click()
+        self.driver.find_element(*home_loc.login_link).click()
         time.sleep(2)
 
     def verify_successfull_login(self):
-        self.wait.until(EC.visibility_of_element_located(('xpath', '//a[text()="Log out"]')))
+        self.wait.until(EC.visibility_of_element_located((home_loc.logout_link)))
         time.sleep(2)
 
 
     def hover_to_computers(self):
-        computers = self.driver.find_element('xpath', '//a[contains(text(), "Computers")]')
+        computers = self.driver.find_element(*home_loc.computers)
         self.ac.move_to_element(computers).perform()
         time.sleep(1)
 
     def click_on_desktop(self):
-        self.driver.find_element('xpath', '//a[contains(text(), "Desktops")]').click()
+        self.driver.find_element(*home_loc.desktop).click()
         time.sleep(2)
+
 
 
 '''

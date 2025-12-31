@@ -11,6 +11,6 @@ def read_excel(file_path, sheetname):
 
     return d
 
-path = r'C:\Users\Naveen\PycharmProjects\POM-framework\external_files\testdata.xlsx'
-data = read_excel(path, 'data')
-print(data)
+# path = r'C:\Users\Naveen\PycharmProjects\POM-framework\external_files\testdata.xlsx'
+# data = read_excel(path, 'data')
+# print(data)
